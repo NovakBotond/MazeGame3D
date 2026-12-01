@@ -20,7 +20,7 @@ FPS = 60
 
 # Colors
 SKY_COLOR = (135, 206, 235)
-GRASS_BASE = (35, 105, 48)
+GRASS_BASE = (35, 142, 35)
 STONE_TOP = (150, 155, 160)
 STONE_SOUTH = (90, 95, 100)
 STONE_NORTH = (55, 60, 65)
@@ -49,8 +49,8 @@ position = np.array([0.0, 0.0], dtype=float)
 player_z_height = 0.0
 player_y_vel = 0.0
 player_yaw = 0.0
-walk_phase = 0.0  
-swing_timer = 0.0  
+walk_phase = 0.0
+swing_timer = 0.0
 
 cam_x, cam_y, cam_z = 0.0, 0.0, 0.0
 cam_yaw = 0.0
@@ -76,7 +76,7 @@ FINISH_CELL = (COLS - 1, ROWS // 2)
 
 GOLD_VALUE = 100
 SILVER_VALUE = 50
-REQUIRED_MEDALS = 1
+REQUIRED_MEDALS = 10
 
 particles = []
 score, collected_medals, level = 0, 0, 1
@@ -249,7 +249,7 @@ def generate_entities():
     for cell in avail[:min(2 + level, 8)]:
         enemies.append({"cell": cell, "target": cell, "pos": cell_center(cell), "speed": ENEMY_SPEED + random.uniform(-10, 20), "stun": 0.0})
         
-    for _ in range(3):  
+    for _ in range(3):
         spawn_single_medal()
 
 def reset_player():
