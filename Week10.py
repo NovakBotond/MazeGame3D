@@ -54,8 +54,8 @@ swing_timer = 0.0
 
 cam_x, cam_y, cam_z = 0.0, 0.0, 0.0
 cam_yaw = 0.0
-cam_pitch = math.radians(50) 
-cam_dist = 400.0  
+cam_pitch = math.radians(70) 
+cam_dist = 200.0
 FOV = 600
 
 WATER_HOLE_COUNT = 9
@@ -76,7 +76,7 @@ FINISH_CELL = (COLS - 1, ROWS // 2)
 
 GOLD_VALUE = 100
 SILVER_VALUE = 50
-REQUIRED_MEDALS = 10
+REQUIRED_MEDALS = 1
 
 particles = []
 score, collected_medals, level = 0, 0, 1
@@ -284,7 +284,7 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT: running = False
         if event.type == pygame.MOUSEWHEEL:
-            cam_dist = max(100.0, min(1000.0, cam_dist - event.y * 40))
+            cam_dist = max(100.0, min(400.0, cam_dist - event.y * 40))
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1: 
                 if swing_timer <= 0:
