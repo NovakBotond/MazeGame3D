@@ -76,10 +76,11 @@ FINISH_CELL = (COLS - 1, ROWS // 2)
 
 GOLD_VALUE = 100
 SILVER_VALUE = 50
-REQUIRED_MEDALS = 10  
+REQUIRED_MEDALS = 1
 
 particles = []
 score, collected_medals, level = 0, 0, 1
+levels_completed = 0
 start_time = time.time()
 
 font = pygame.font.SysFont("Arial", 22, bold=True)
@@ -309,7 +310,7 @@ while running:
                     })
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_SPACE and player_z_height == 0.0: player_y_vel = JUMP_VEL
-            if event.key == pygame.K_r: score, level = 0, 1; generate_level()
+            if event.key == pygame.K_r: score, level, levels_completed = 0, 1, 0; generate_level()
 
     keys = pygame.key.get_pressed()
     
@@ -378,13 +379,13 @@ while running:
     for e in enemies:
         if e.get("stun", 0) > 0:
             e["stun"] -= dt
-            if random.random() < 0.1: 
+            if random.random() < 0.1:
                 particles.append({
                     "x": e["pos"][0] + random.uniform(-5, 5), "y": 25, "z": e["pos"][1] + random.uniform(-5, 5),
                     "vx": random.uniform(-10, 10), "vy": random.uniform(20, 40), "vz": random.uniform(-10, 10),
                     "life": 1.0, "max": 1.0, "c": WHITE, "text": "z"
                 })
-            continue 
+            continue
 
         d_vec = cell_center(e["target"]) - e["pos"]
         dist = np.linalg.norm(d_vec)
@@ -410,7 +411,9 @@ while running:
             spawn_single_medal()
 
     if np.linalg.norm(position - cell_center(FINISH_CELL)) < 25 and player_z_height < 25.0:
-        if collected_medals >= REQUIRED_MEDALS: generate_level()
+        if collected_medals >= REQUIRED_MEDALS:
+            levels_completed += 1
+            generate_level()
         else: reset_player()
 
     for p in particles[:]:
@@ -559,15 +562,16 @@ while running:
                 pygame.draw.polygon(screen, START_GREEN if item['is_start'] else RED, pts)
 
     # 5. FIXED TOP-LEFT UI BOX
-    ui_rect = pygame.Rect(10, 10, 240, 110)
+    ui_rect = pygame.Rect(10, 10, 240, 140)
     pygame.draw.rect(screen, (20, 65, 32), ui_rect)
     pygame.draw.rect(screen, (80, 150, 75), ui_rect, 3)
     
     screen.blit(font.render(f"SCORE: {score}", True, WHITE), (25, 20))
     screen.blit(font.render(f"APPLES: {collected_medals}/{REQUIRED_MEDALS}", True, (255, 130, 130)), (25, 50))
+    screen.blit(font.render(f"LEVELS CLEARED: {levels_completed}", True, WHITE), (25, 80))
     
     elapsed = time.time() - start_time
-    screen.blit(font.render(f"TIME: {int(elapsed//60):02}:{int(elapsed%60):02}", True, WHITE), (25, 80))
+    screen.blit(font.render(f"TIME: {int(elapsed//60):02}:{int(elapsed%60):02}", True, WHITE), (25, 110))
     
     # Center: Compass Arrow
     nearest_m = None
