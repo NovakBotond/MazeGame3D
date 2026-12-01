@@ -588,7 +588,7 @@ while running:
         dz = nearest_m["pos"][1] - position[1]
         
         yaw_diff = math.atan2(dx, dz) - cam_yaw
-        theta = yaw_diff - math.pi/2  
+        theta = yaw_diff - math.pi/2
         
         cx, cy = WIDTH // 2, 50
         pygame.draw.circle(screen, (10, 45, 15), (cx, cy), 25)
